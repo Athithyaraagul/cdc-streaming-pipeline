@@ -1,0 +1,34 @@
+[project]
+name = "cdc-streaming-pipeline"
+version = "1.0.0"
+description = "Change Data Capture streaming pipeline: Debezium -> Kafka -> Spark Structured Streaming -> Delta Lake (SCD Type 2)"
+requires-python = ">=3.10"
+dependencies = [
+    "pyspark==3.5.0",
+    "delta-spark==3.2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+ignore = ["E712"]  # we intentionally use `== True` for Spark Column predicates
